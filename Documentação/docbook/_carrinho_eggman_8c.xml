@@ -1,0 +1,391 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="__carrinho_eggman_8c" xml:lang="pt">
+<title>Referência ao ficheiro CarrinhoEggman.c</title>
+<indexterm><primary>CarrinhoEggman.c</primary></indexterm>
+<para>
+
+<para>Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman. </para>
+ 
+</para>
+<programlisting linenumbering="unnumbered">#include &quot;CarrinhoEggman.h&quot;<?linebreak?></programlisting>Diagrama de dependências de inclusão para CarrinhoEggman.c:<para>
+    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="_carrinho_eggman_8c__incl.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Funções    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1ab4af9de8b3581e2bc6a1b780f3760f27"/>void <emphasis role="strong">inicializar_usart</emphasis> (void)</para>
+
+<para>Inicializa o módulo USART para comunicação serial assíncrona. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1ad17bae8c182f8928050f7b28d3d0215e"/>void <emphasis role="strong">inicializar_pwm</emphasis> (void)</para>
+
+<para>Inicializa os pinos e os Timers (Timer0 e Timer1) para controle PWM dos motores. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a9460ca225e01ed89645c7ac4bfd1e5d6"/>void <emphasis role="strong">inicializar_timer2</emphasis> (void)</para>
+
+<para>Inicializa o Timer2 para gerar interrupções periódicas de base de tempo. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a3e6e9da1adf5538b1c74746727bc4c08"/>void <emphasis role="strong">inicializar_adc_ldr</emphasis> (void)</para>
+
+<para>Configura os pinos e registradores do conversor Analógico-Digital (ADC) para o sensor LDR. </para>
+</listitem>
+            <listitem><para>uint16_t <link linkend="__carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6">ler_sensor_ldr</link> (void)</para>
+
+<para>Realiza a leitura analógica do sensor LDR conectado ao ADC. </para>
+</listitem>
+            <listitem><para>int16_t <link linkend="__carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732">aplicar_zona_morta</link> (uint8_t leitura)</para>
+
+<para>Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM. </para>
+</listitem>
+            <listitem><para>void <link linkend="__carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9">definir_motor_esquerdo</link> (int16_t velocidade)</para>
+
+<para>Define a velocidade, sentido de rotação e acionamento do motor esquerdo. </para>
+</listitem>
+            <listitem><para>void <link linkend="__carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa">definir_motor_direito</link> (int16_t velocidade)</para>
+
+<para>Define a velocidade, sentido de rotação e acionamento do motor direito. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1aedcd49ece751116c90d16f56466c6a89"/>void <emphasis role="strong">reiniciar_sistema</emphasis> (void)</para>
+
+<para>Reseta todas as variáveis de estado, contadores, vidas e destrava o sistema. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a10cc961e82555cb37834833595c67322"/>void <emphasis role="strong">acionar_condicao_especial</emphasis> (void)</para>
+
+<para>Executa a rotina correspondente ao acionamento de uma condição especial (detecção pelo LDR). </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a21adac9eb02b63f1486477679f53dfc1"/>void <emphasis role="strong">acionar_giro_180_isolado</emphasis> (void)</para>
+
+<para>Aciona o giro de 180° de forma isolada (solicitado via botão, sem gastar vidas). </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a7dfd9b79bc5a37d7df40207afbc5431f"/>void <emphasis role="strong">setup</emphasis> (void)</para>
+
+<para>Configura pinos, ADC, PWM, USART, Timer2 e realiza a calibração inicial do LDR. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a336acf1e16d58132886978de0333ce0b"/>void <emphasis role="strong">spindash</emphasis> (void)</para>
+
+<para>Executa o loop principal de processamento de dados do joystick e controle do carrinho. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a09ce999e15ad60b8a3f07d08af1946f9"/><emphasis role="strong">ISR</emphasis> (USART_RX_vect)</para>
+
+<para>Vetor de interrupção para recepção de dados via UART (RX). </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a5686c229bdef50123688ab6cb1404230"/><emphasis role="strong">ISR</emphasis> (TIMER2_COMPA_vect)</para>
+
+<para>Vetor de interrupção de comparação do Timer2 para temporizações e leitura do LDR. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Variáveis    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a"/>volatile uint8_t <emphasis role="strong">buffer_frame</emphasis> [4] = {0}</para>
+
+<para>Buffer que armazena os bytes do frame recebido via UART. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb"/>volatile uint8_t <emphasis role="strong">indice_frame</emphasis> = 0</para>
+
+<para>Índice atual de controle para preenchimento do frame UART. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2"/>volatile uint8_t <emphasis role="strong">frame_pronto</emphasis> = 0</para>
+
+<para>Flag indicando que um frame completo e válido foi recebido. </para>
+</listitem>
+            <listitem><para>volatile uint8_t <link linkend="__carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586">giro_180_ativo</link> = 0</para>
+
+<para>Flag de controle para ativar a manobra de giro de 180° padrão. </para>
+</listitem>
+            <listitem><para>volatile uint8_t <link linkend="__carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000">giro_180_isolado_ativo</link> = 0</para>
+
+<para>Flag de controle para ativar o giro de 180° isolado. </para>
+</listitem>
+            <listitem><para><anchor xml:id="__carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4"/>volatile uint16_t <emphasis role="strong">contador_giro180</emphasis> = 0</para>
+
+<para>Contador de ticks para temporizar a duração do giro de 180°. </para>
+</listitem>
+            <listitem><para>volatile uint8_t <link linkend="__carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea">contador_ocorrencias</link> = 0</para>
+
+<para>Contador de ocorrências/vidas perdidas. </para>
+</listitem>
+            <listitem><para>volatile uint8_t <link linkend="__carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577">sistema_travado</link> = 0</para>
+
+<para>Flag indicando que o sistema foi totalmente travado. </para>
+</listitem>
+            <listitem><para>uint16_t <link linkend="__carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29">limiar_ldr</link> = 0</para>
+
+<para>Limiar de luminosidade do LDR calibrado no início da execução. </para>
+</listitem>
+            <listitem><para>volatile uint8_t <link linkend="__carrinho_eggman_8c_1a9944460148745299791e694393886768">contador_1000ms</link> = 0</para>
+
+<para>Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. </para>
+</listitem>
+            <listitem><para>uint8_t <link linkend="__carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d">valor_x</link> = 128</para>
+
+<para>Valor do eixo X lido do joystick. </para>
+</listitem>
+            <listitem><para>uint8_t <link linkend="__carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900">valor_y</link> = 128</para>
+
+<para>Valor do eixo Y lido do joystick. </para>
+</listitem>
+            <listitem><para>uint8_t <link linkend="__carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3">valor_sw</link> = 0</para>
+
+<para>Valor do botão do joystick. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Descrição detalhada</title>
+
+<para>Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman. </para>
+
+<para><formalpara><title>Autor</title>
+
+<para>Juan Paulo </para>
+</formalpara>
+<formalpara><title>Data</title>
+
+<para>2026 </para>
+</formalpara>
+</para>
+</section>
+<section>
+<title>Documentação das funções</title>
+<anchor xml:id="__carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732"/><section>
+    <title>aplicar_zona_morta()</title>
+<indexterm><primary>aplicar_zona_morta</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>aplicar_zona_morta</secondary></indexterm>
+<para><computeroutput>int16_t aplicar_zona_morta (uint8_t leitura)</computeroutput></para><para>
+
+<para>Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parâmetros</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>leitura</entry><entry>
+<para>Valor bruto de 8 bits lido do eixo do joystick (0 a 255). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Retorna</title>
+
+<para>Retorna o valor processado e dimensionado (-255 a 255). </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa"/><section>
+    <title>definir_motor_direito()</title>
+<indexterm><primary>definir_motor_direito</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>definir_motor_direito</secondary></indexterm>
+<para><computeroutput>void definir_motor_direito (int16_t velocidade)</computeroutput></para><para>
+
+<para>Define a velocidade, sentido de rotação e acionamento do motor direito. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parâmetros</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>velocidade</entry><entry>
+<para>Valor numérico da velocidade desejada (-255 a 255). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9"/><section>
+    <title>definir_motor_esquerdo()</title>
+<indexterm><primary>definir_motor_esquerdo</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>definir_motor_esquerdo</secondary></indexterm>
+<para><computeroutput>void definir_motor_esquerdo (int16_t velocidade)</computeroutput></para><para>
+
+<para>Define a velocidade, sentido de rotação e acionamento do motor esquerdo. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parâmetros</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>velocidade</entry><entry>
+<para>Valor numérico da velocidade desejada (-255 a 255). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6"/><section>
+    <title>ler_sensor_ldr()</title>
+<indexterm><primary>ler_sensor_ldr</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>ler_sensor_ldr</secondary></indexterm>
+<para><computeroutput>uint16_t ler_sensor_ldr (void )</computeroutput></para><para>
+
+<para>Realiza a leitura analógica do sensor LDR conectado ao ADC. </para>
+</para>
+
+<para><formalpara><title>Retorna</title>
+
+<para>Retorna o valor digital convertido de 10 bits (0 a 1023). </para>
+</formalpara>
+</para>
+</section>
+</section>
+<section>
+<title>Documentação das variáveis</title>
+<anchor xml:id="__carrinho_eggman_8c_1a9944460148745299791e694393886768"/><section>
+    <title>contador_1000ms</title>
+<indexterm><primary>contador_1000ms</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>contador_1000ms</secondary></indexterm>
+<para><computeroutput>volatile uint8_t contador_1000ms = 0</computeroutput></para><para>
+
+<para>Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. </para>
+</para>
+
+<para>Contador auxiliar para gerar a base de tempo de 1000ms (1 segundo) no Timer2.</para>
+
+<para>Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea"/><section>
+    <title>contador_ocorrencias</title>
+<indexterm><primary>contador_ocorrencias</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>contador_ocorrencias</secondary></indexterm>
+<para><computeroutput>volatile uint8_t contador_ocorrencias = 0</computeroutput></para><para>
+
+<para>Contador de ocorrências/vidas perdidas. </para>
+</para>
+
+<para>Contador de ocorrências/vidas perdidas (controla os LEDs em PC1, PC2 e PC3).</para>
+
+<para>Contador de ocorrências/vidas perdidas. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586"/><section>
+    <title>giro_180_ativo</title>
+<indexterm><primary>giro_180_ativo</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>giro_180_ativo</secondary></indexterm>
+<para><computeroutput>volatile uint8_t giro_180_ativo = 0</computeroutput></para><para>
+
+<para>Flag de controle para ativar a manobra de giro de 180° padrão. </para>
+</para>
+
+<para>Flag de controle para ativar a manobra de giro de 180° padrão (com perda de vida).</para>
+
+<para>Flag de controle para ativar a manobra de giro de 180° padrão. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000"/><section>
+    <title>giro_180_isolado_ativo</title>
+<indexterm><primary>giro_180_isolado_ativo</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>giro_180_isolado_ativo</secondary></indexterm>
+<para><computeroutput>volatile uint8_t giro_180_isolado_ativo = 0</computeroutput></para><para>
+
+<para>Flag de controle para ativar o giro de 180° isolado. </para>
+</para>
+
+<para>Flag de controle para ativar o giro de 180° isolado (via botão, sem gastar vidas).</para>
+
+<para>Flag de controle para ativar o giro de 180° isolado. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29"/><section>
+    <title>limiar_ldr</title>
+<indexterm><primary>limiar_ldr</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>limiar_ldr</secondary></indexterm>
+<para><computeroutput>uint16_t limiar_ldr = 0</computeroutput></para><para>
+
+<para>Limiar de luminosidade do LDR calibrado no início da execução. </para>
+</para>
+
+<para>Limiar de luminosidade do sensor LDR calibrado no início da execução.</para>
+
+<para>Limiar de luminosidade do LDR calibrado no início da execução. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577"/><section>
+    <title>sistema_travado</title>
+<indexterm><primary>sistema_travado</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>sistema_travado</secondary></indexterm>
+<para><computeroutput>volatile uint8_t sistema_travado = 0</computeroutput></para><para>
+
+<para>Flag indicando que o sistema foi totalmente travado. </para>
+</para>
+
+<para>Flag indicando que o sistema foi totalmente travado após esgotar as ocorrências.</para>
+
+<para>Flag indicando que o sistema foi totalmente travado. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3"/><section>
+    <title>valor_sw</title>
+<indexterm><primary>valor_sw</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>valor_sw</secondary></indexterm>
+<para><computeroutput>uint8_t valor_sw = 0</computeroutput></para><para>
+
+<para>Valor do botão do joystick. </para>
+</para>
+
+<para>Valor do botão (Switch) do joystick.</para>
+
+<para>Valor do botão do joystick. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d"/><section>
+    <title>valor_x</title>
+<indexterm><primary>valor_x</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>valor_x</secondary></indexterm>
+<para><computeroutput>uint8_t valor_x = 128</computeroutput></para><para>
+
+<para>Valor do eixo X lido do joystick. </para>
+</para>
+
+<para>Valor do eixo X lido do joystick (padrão centralizado em 128).</para>
+
+<para>Valor do eixo X lido do joystick. </para>
+</section>
+<anchor xml:id="__carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900"/><section>
+    <title>valor_y</title>
+<indexterm><primary>valor_y</primary><secondary>CarrinhoEggman.c</secondary></indexterm>
+<indexterm><primary>CarrinhoEggman.c</primary><secondary>valor_y</secondary></indexterm>
+<para><computeroutput>uint8_t valor_y = 128</computeroutput></para><para>
+
+<para>Valor do eixo Y lido do joystick. </para>
+</para>
+
+<para>Valor do eixo Y lido do joystick (padrão centralizado em 128).</para>
+
+<para>Valor do eixo Y lido do joystick. </para>
+</section>
+</section>
+</section>
