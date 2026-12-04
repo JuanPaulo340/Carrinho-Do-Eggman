@@ -1,7 +1,7 @@
 /**
  * @file Codigo_do_Carrinho.c
  * @brief Código de controle de motores, joystick, LDR e comunicação UART para AVR.
- * @author Juan Paulo
+ * @author Juan Paulo, Lucas de Farias e Pedro Henrique
  * @date 2026
  */
 
