@@ -1,7 +1,7 @@
 /**
  * @file CarrinhoEggman.c
  * @brief Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman.
- * @author Juan Paulo
+ * @author Juan Paulo, Lucas de Farias e Pedro Henrique
  * @date 2026
  */
 
