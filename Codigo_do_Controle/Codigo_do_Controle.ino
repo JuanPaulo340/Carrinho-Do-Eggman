@@ -1,7 +1,7 @@
 /**
  * @file Codigo_do_Controle.ino
  * @brief Transmissor RF com ESP32 para controle de joystick e botão de 180°.
- * @author Juan Paulo
+ * @author Juan Paulo, Lucas de Farias e Pedro Henrique
  * @date 2026
  */
 
