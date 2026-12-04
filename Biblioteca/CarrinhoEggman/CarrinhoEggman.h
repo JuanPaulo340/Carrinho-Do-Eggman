@@ -3,7 +3,7 @@
  * @brief Arquivo de cabeçalho da biblioteca CarrinhoEggman para controle AVR (ATmega328P).
  * @details Contém as definições de macros, protótipos de funções e declarações de variáveis 
  *          globais compartilhadas para controle de motores, joystick, comunicação serial e sensor LDR.
- * @author Juan Paulo
+ * @author Juan Paulo, Lucas de Farias e Pedro Henrique
  * @date 2026
  */
 
