@@ -1,0 +1,268 @@
+.TH "CarrinhoEggman.c" 3 "Carrinho do Eggman" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CarrinhoEggman.c \- Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'CarrinhoEggman\&.h'\fP
+.br
+
+.SS "Funções"
+
+.in +1c
+.ti -1c
+.RI "void \fBinicializar_usart\fP (void)"
+.br
+.RI "Inicializa o módulo USART para comunicação serial assíncrona\&. "
+.ti -1c
+.RI "void \fBinicializar_pwm\fP (void)"
+.br
+.RI "Inicializa os pinos e os Timers (Timer0 e Timer1) para controle PWM dos motores\&. "
+.ti -1c
+.RI "void \fBinicializar_timer2\fP (void)"
+.br
+.RI "Inicializa o Timer2 para gerar interrupções periódicas de base de tempo\&. "
+.ti -1c
+.RI "void \fBinicializar_adc_ldr\fP (void)"
+.br
+.RI "Configura os pinos e registradores do conversor Analógico-Digital (ADC) para o sensor LDR\&. "
+.ti -1c
+.RI "uint16_t \fBler_sensor_ldr\fP (void)"
+.br
+.RI "Realiza a leitura analógica do sensor LDR conectado ao ADC\&. "
+.ti -1c
+.RI "int16_t \fBaplicar_zona_morta\fP (uint8_t leitura)"
+.br
+.RI "Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM\&. "
+.ti -1c
+.RI "void \fBdefinir_motor_esquerdo\fP (int16_t velocidade)"
+.br
+.RI "Define a velocidade, sentido de rotação e acionamento do motor esquerdo\&. "
+.ti -1c
+.RI "void \fBdefinir_motor_direito\fP (int16_t velocidade)"
+.br
+.RI "Define a velocidade, sentido de rotação e acionamento do motor direito\&. "
+.ti -1c
+.RI "void \fBreiniciar_sistema\fP (void)"
+.br
+.RI "Reseta todas as variáveis de estado, contadores, vidas e destrava o sistema\&. "
+.ti -1c
+.RI "void \fBacionar_condicao_especial\fP (void)"
+.br
+.RI "Executa a rotina correspondente ao acionamento de uma condição especial (detecção pelo LDR)\&. "
+.ti -1c
+.RI "void \fBacionar_giro_180_isolado\fP (void)"
+.br
+.RI "Aciona o giro de 180° de forma isolada (solicitado via botão, sem gastar vidas)\&. "
+.ti -1c
+.RI "void \fBsetup\fP (void)"
+.br
+.RI "Configura pinos, ADC, PWM, USART, Timer2 e realiza a calibração inicial do LDR\&. "
+.ti -1c
+.RI "void \fBspindash\fP (void)"
+.br
+.RI "Executa o loop principal de processamento de dados do joystick e controle do carrinho\&. "
+.ti -1c
+.RI "\fBISR\fP (USART_RX_vect)"
+.br
+.RI "Vetor de interrupção para recepção de dados via UART (RX)\&. "
+.ti -1c
+.RI "\fBISR\fP (TIMER2_COMPA_vect)"
+.br
+.RI "Vetor de interrupção de comparação do Timer2 para temporizações e leitura do LDR\&. "
+.in -1c
+.SS "Variáveis"
+
+.in +1c
+.ti -1c
+.RI "volatile uint8_t \fBbuffer_frame\fP [4] = {0}"
+.br
+.RI "Buffer que armazena os bytes do frame recebido via UART\&. "
+.ti -1c
+.RI "volatile uint8_t \fBindice_frame\fP = 0"
+.br
+.RI "Índice atual de controle para preenchimento do frame UART\&. "
+.ti -1c
+.RI "volatile uint8_t \fBframe_pronto\fP = 0"
+.br
+.RI "Flag indicando que um frame completo e válido foi recebido\&. "
+.ti -1c
+.RI "volatile uint8_t \fBgiro_180_ativo\fP = 0"
+.br
+.RI "Flag de controle para ativar a manobra de giro de 180° padrão\&. "
+.ti -1c
+.RI "volatile uint8_t \fBgiro_180_isolado_ativo\fP = 0"
+.br
+.RI "Flag de controle para ativar o giro de 180° isolado\&. "
+.ti -1c
+.RI "volatile uint16_t \fBcontador_giro180\fP = 0"
+.br
+.RI "Contador de ticks para temporizar a duração do giro de 180°\&. "
+.ti -1c
+.RI "volatile uint8_t \fBcontador_ocorrencias\fP = 0"
+.br
+.RI "Contador de ocorrências/vidas perdidas\&. "
+.ti -1c
+.RI "volatile uint8_t \fBsistema_travado\fP = 0"
+.br
+.RI "Flag indicando que o sistema foi totalmente travado\&. "
+.ti -1c
+.RI "uint16_t \fBlimiar_ldr\fP = 0"
+.br
+.RI "Limiar de luminosidade do LDR calibrado no início da execução\&. "
+.ti -1c
+.RI "volatile uint8_t \fBcontador_1000ms\fP = 0"
+.br
+.RI "Contador auxiliar para gerar a base de tempo de 1000ms no Timer2\&. "
+.ti -1c
+.RI "uint8_t \fBvalor_x\fP = 128"
+.br
+.RI "Valor do eixo X lido do joystick\&. "
+.ti -1c
+.RI "uint8_t \fBvalor_y\fP = 128"
+.br
+.RI "Valor do eixo Y lido do joystick\&. "
+.ti -1c
+.RI "uint8_t \fBvalor_sw\fP = 0"
+.br
+.RI "Valor do botão do joystick\&. "
+.in -1c
+.SH "Descrição detalhada"
+.PP 
+Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman\&. 
+
+
+.PP
+\fBAutor\fP
+.RS 4
+Juan Paulo 
+.RE
+.PP
+\fBData\fP
+.RS 4
+2026 
+.RE
+.PP
+
+.SH "Documentação das funções"
+.PP 
+.SS "int16_t aplicar_zona_morta (uint8_t leitura)"
+
+.PP
+Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM\&. 
+.PP
+\fBParâmetros\fP
+.RS 4
+\fIleitura\fP Valor bruto de 8 bits lido do eixo do joystick (0 a 255)\&. 
+.RE
+.PP
+\fBRetorna\fP
+.RS 4
+Retorna o valor processado e dimensionado (-255 a 255)\&. 
+.RE
+.PP
+
+.SS "void definir_motor_direito (int16_t velocidade)"
+
+.PP
+Define a velocidade, sentido de rotação e acionamento do motor direito\&. 
+.PP
+\fBParâmetros\fP
+.RS 4
+\fIvelocidade\fP Valor numérico da velocidade desejada (-255 a 255)\&. 
+.RE
+.PP
+
+.SS "void definir_motor_esquerdo (int16_t velocidade)"
+
+.PP
+Define a velocidade, sentido de rotação e acionamento do motor esquerdo\&. 
+.PP
+\fBParâmetros\fP
+.RS 4
+\fIvelocidade\fP Valor numérico da velocidade desejada (-255 a 255)\&. 
+.RE
+.PP
+
+.SS "uint16_t ler_sensor_ldr (void )"
+
+.PP
+Realiza a leitura analógica do sensor LDR conectado ao ADC\&. 
+.PP
+\fBRetorna\fP
+.RS 4
+Retorna o valor digital convertido de 10 bits (0 a 1023)\&. 
+.RE
+.PP
+
+.SH "Documentação das variáveis"
+.PP 
+.SS "volatile uint8_t contador_1000ms = 0"
+
+.PP
+Contador auxiliar para gerar a base de tempo de 1000ms no Timer2\&. Contador auxiliar para gerar a base de tempo de 1000ms (1 segundo) no Timer2\&.
+
+.PP
+Contador auxiliar para gerar a base de tempo de 1000ms no Timer2\&. 
+.SS "volatile uint8_t contador_ocorrencias = 0"
+
+.PP
+Contador de ocorrências/vidas perdidas\&. Contador de ocorrências/vidas perdidas (controla os LEDs em PC1, PC2 e PC3)\&.
+
+.PP
+Contador de ocorrências/vidas perdidas\&. 
+.SS "volatile uint8_t giro_180_ativo = 0"
+
+.PP
+Flag de controle para ativar a manobra de giro de 180° padrão\&. Flag de controle para ativar a manobra de giro de 180° padrão (com perda de vida)\&.
+
+.PP
+Flag de controle para ativar a manobra de giro de 180° padrão\&. 
+.SS "volatile uint8_t giro_180_isolado_ativo = 0"
+
+.PP
+Flag de controle para ativar o giro de 180° isolado\&. Flag de controle para ativar o giro de 180° isolado (via botão, sem gastar vidas)\&.
+
+.PP
+Flag de controle para ativar o giro de 180° isolado\&. 
+.SS "uint16_t limiar_ldr = 0"
+
+.PP
+Limiar de luminosidade do LDR calibrado no início da execução\&. Limiar de luminosidade do sensor LDR calibrado no início da execução\&.
+
+.PP
+Limiar de luminosidade do LDR calibrado no início da execução\&. 
+.SS "volatile uint8_t sistema_travado = 0"
+
+.PP
+Flag indicando que o sistema foi totalmente travado\&. Flag indicando que o sistema foi totalmente travado após esgotar as ocorrências\&.
+
+.PP
+Flag indicando que o sistema foi totalmente travado\&. 
+.SS "uint8_t valor_sw = 0"
+
+.PP
+Valor do botão do joystick\&. Valor do botão (Switch) do joystick\&.
+
+.PP
+Valor do botão do joystick\&. 
+.SS "uint8_t valor_x = 128"
+
+.PP
+Valor do eixo X lido do joystick\&. Valor do eixo X lido do joystick (padrão centralizado em 128)\&.
+
+.PP
+Valor do eixo X lido do joystick\&. 
+.SS "uint8_t valor_y = 128"
+
+.PP
+Valor do eixo Y lido do joystick\&. Valor do eixo Y lido do joystick (padrão centralizado em 128)\&.
+
+.PP
+Valor do eixo Y lido do joystick\&. 
+.SH "Autor"
+.PP 
+Gerado automaticamente por Doxygen para Carrinho do Eggman a partir do código fonte\&.
