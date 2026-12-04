@@ -1,0 +1,278 @@
+\doxysection{Referência ao ficheiro Carrinho\+Eggman.\+c}
+\hypertarget{_carrinho_eggman_8c}{}\label{_carrinho_eggman_8c}\index{CarrinhoEggman.c@{CarrinhoEggman.c}}
+
+
+Implementação das funções, interrupções e rotinas da biblioteca Carrinho\+Eggman.  
+
+
+{\ttfamily \+\#include "{}Carrinho\+Eggman.\+h"{}}\newline
+Diagrama de dependências de inclusão para Carrinho\+Eggman.\+c:
+% FIG 0
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_carrinho_eggman_8c_ab4af9de8b3581e2bc6a1b780f3760f27}\label{_carrinho_eggman_8c_ab4af9de8b3581e2bc6a1b780f3760f27} 
+void {\bfseries inicializar\+\_\+usart} (void)
+\begin{DoxyCompactList}\small\item\em Inicializa o módulo USART para comunicação serial assíncrona. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_ad17bae8c182f8928050f7b28d3d0215e}\label{_carrinho_eggman_8c_ad17bae8c182f8928050f7b28d3d0215e} 
+void {\bfseries inicializar\+\_\+pwm} (void)
+\begin{DoxyCompactList}\small\item\em Inicializa os pinos e os Timers (Timer0 e Timer1) para controle PWM dos motores. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a9460ca225e01ed89645c7ac4bfd1e5d6}\label{_carrinho_eggman_8c_a9460ca225e01ed89645c7ac4bfd1e5d6} 
+void {\bfseries inicializar\+\_\+timer2} (void)
+\begin{DoxyCompactList}\small\item\em Inicializa o Timer2 para gerar interrupções periódicas de base de tempo. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a3e6e9da1adf5538b1c74746727bc4c08}\label{_carrinho_eggman_8c_a3e6e9da1adf5538b1c74746727bc4c08} 
+void {\bfseries inicializar\+\_\+adc\+\_\+ldr} (void)
+\begin{DoxyCompactList}\small\item\em Configura os pinos e registradores do conversor Analógico-\/\+Digital (ADC) para o sensor LDR. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a7798fe91686e62d509956dddbbbc33e6}{ler\+\_\+sensor\+\_\+ldr}} (void)
+\begin{DoxyCompactList}\small\item\em Realiza a leitura analógica do sensor LDR conectado ao ADC. \end{DoxyCompactList}\item 
+int16\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a4d0b26663bd90d9b67e2ca6c4a239732}{aplicar\+\_\+zona\+\_\+morta}} (uint8\+\_\+t leitura)
+\begin{DoxyCompactList}\small\item\em Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_carrinho_eggman_8c_af53a4fdd20b68369781cda5d8a136ac9}{definir\+\_\+motor\+\_\+esquerdo}} (int16\+\_\+t velocidade)
+\begin{DoxyCompactList}\small\item\em Define a velocidade, sentido de rotação e acionamento do motor esquerdo. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_carrinho_eggman_8c_a3b68280feffe735f28c78084dea8aaaa}{definir\+\_\+motor\+\_\+direito}} (int16\+\_\+t velocidade)
+\begin{DoxyCompactList}\small\item\em Define a velocidade, sentido de rotação e acionamento do motor direito. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_aedcd49ece751116c90d16f56466c6a89}\label{_carrinho_eggman_8c_aedcd49ece751116c90d16f56466c6a89} 
+void {\bfseries reiniciar\+\_\+sistema} (void)
+\begin{DoxyCompactList}\small\item\em Reseta todas as variáveis de estado, contadores, vidas e destrava o sistema. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a10cc961e82555cb37834833595c67322}\label{_carrinho_eggman_8c_a10cc961e82555cb37834833595c67322} 
+void {\bfseries acionar\+\_\+condicao\+\_\+especial} (void)
+\begin{DoxyCompactList}\small\item\em Executa a rotina correspondente ao acionamento de uma condição especial (detecção pelo LDR). \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a21adac9eb02b63f1486477679f53dfc1}\label{_carrinho_eggman_8c_a21adac9eb02b63f1486477679f53dfc1} 
+void {\bfseries acionar\+\_\+giro\+\_\+180\+\_\+isolado} (void)
+\begin{DoxyCompactList}\small\item\em Aciona o giro de 180° de forma isolada (solicitado via botão, sem gastar vidas). \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a7dfd9b79bc5a37d7df40207afbc5431f}\label{_carrinho_eggman_8c_a7dfd9b79bc5a37d7df40207afbc5431f} 
+void {\bfseries setup} (void)
+\begin{DoxyCompactList}\small\item\em Configura pinos, ADC, PWM, USART, Timer2 e realiza a calibração inicial do LDR. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a336acf1e16d58132886978de0333ce0b}\label{_carrinho_eggman_8c_a336acf1e16d58132886978de0333ce0b} 
+void {\bfseries spindash} (void)
+\begin{DoxyCompactList}\small\item\em Executa o loop principal de processamento de dados do joystick e controle do carrinho. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a09ce999e15ad60b8a3f07d08af1946f9}\label{_carrinho_eggman_8c_a09ce999e15ad60b8a3f07d08af1946f9} 
+{\bfseries ISR} (USART\+\_\+\+RX\+\_\+vect)
+\begin{DoxyCompactList}\small\item\em Vetor de interrupção para recepção de dados via UART (RX). \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a5686c229bdef50123688ab6cb1404230}\label{_carrinho_eggman_8c_a5686c229bdef50123688ab6cb1404230} 
+{\bfseries ISR} (TIMER2\+\_\+\+COMPA\+\_\+vect)
+\begin{DoxyCompactList}\small\item\em Vetor de interrupção de comparação do Timer2 para temporizações e leitura do LDR. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variáveis}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_carrinho_eggman_8c_a84f96793272c921ab125578e6ef8168a}\label{_carrinho_eggman_8c_a84f96793272c921ab125578e6ef8168a} 
+volatile uint8\+\_\+t {\bfseries buffer\+\_\+frame} \+[4] = \{0\}
+\begin{DoxyCompactList}\small\item\em Buffer que armazena os bytes do frame recebido via UART. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a36e9e2acb374fce35b8cf0a76ddc1cfb}\label{_carrinho_eggman_8c_a36e9e2acb374fce35b8cf0a76ddc1cfb} 
+volatile uint8\+\_\+t {\bfseries indice\+\_\+frame} = 0
+\begin{DoxyCompactList}\small\item\em Índice atual de controle para preenchimento do frame UART. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_adc3cae748283fd85a8d49c0edf7adba2}\label{_carrinho_eggman_8c_adc3cae748283fd85a8d49c0edf7adba2} 
+volatile uint8\+\_\+t {\bfseries frame\+\_\+pronto} = 0
+\begin{DoxyCompactList}\small\item\em Flag indicando que um frame completo e válido foi recebido. \end{DoxyCompactList}\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a9b0aae9d230ed227a1b1114eea1e7586}{giro\+\_\+180\+\_\+ativo}} = 0
+\begin{DoxyCompactList}\small\item\em Flag de controle para ativar a manobra de giro de 180° padrão. \end{DoxyCompactList}\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a1980731b760c23cb3119aae6eef9e000}{giro\+\_\+180\+\_\+isolado\+\_\+ativo}} = 0
+\begin{DoxyCompactList}\small\item\em Flag de controle para ativar o giro de 180° isolado. \end{DoxyCompactList}\item 
+\Hypertarget{_carrinho_eggman_8c_a8fbeb8b67d6045437e3887189d7da0b4}\label{_carrinho_eggman_8c_a8fbeb8b67d6045437e3887189d7da0b4} 
+volatile uint16\+\_\+t {\bfseries contador\+\_\+giro180} = 0
+\begin{DoxyCompactList}\small\item\em Contador de ticks para temporizar a duração do giro de 180°. \end{DoxyCompactList}\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a74389b6a081b89e312673b6441cd7aea}{contador\+\_\+ocorrencias}} = 0
+\begin{DoxyCompactList}\small\item\em Contador de ocorrências/\+vidas perdidas. \end{DoxyCompactList}\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a581df9ffebd9cfbc93b0b55fad5f1577}{sistema\+\_\+travado}} = 0
+\begin{DoxyCompactList}\small\item\em Flag indicando que o sistema foi totalmente travado. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_aecaefe4fbc3a7c60990cecc3fc095b29}{limiar\+\_\+ldr}} = 0
+\begin{DoxyCompactList}\small\item\em Limiar de luminosidade do LDR calibrado no início da execução. \end{DoxyCompactList}\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a9944460148745299791e694393886768}{contador\+\_\+1000ms}} = 0
+\begin{DoxyCompactList}\small\item\em Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a41af9409e9944bdfe2101504a055e99d}{valor\+\_\+x}} = 128
+\begin{DoxyCompactList}\small\item\em Valor do eixo X lido do joystick. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a632aafa8622c5279141033eeac085900}{valor\+\_\+y}} = 128
+\begin{DoxyCompactList}\small\item\em Valor do eixo Y lido do joystick. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{_carrinho_eggman_8c_a0af4df3f8c5a25bb1c00eacc1538a7d3}{valor\+\_\+sw}} = 0
+\begin{DoxyCompactList}\small\item\em Valor do botão do joystick. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+Implementação das funções, interrupções e rotinas da biblioteca Carrinho\+Eggman. 
+
+\begin{DoxyAuthor}{Autor}
+Juan Paulo, Lucas de Farias e Pedro Henrique
+\end{DoxyAuthor}
+\begin{DoxyDate}{Data}
+2026 
+\end{DoxyDate}
+
+
+\label{_carrinho_eggman_8c_doc-func-members}
+\Hypertarget{_carrinho_eggman_8c_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{_carrinho_eggman_8c_a4d0b26663bd90d9b67e2ca6c4a239732}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!aplicar\_zona\_morta@{aplicar\_zona\_morta}}
+\index{aplicar\_zona\_morta@{aplicar\_zona\_morta}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{aplicar\_zona\_morta()}{aplicar\_zona\_morta()}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a4d0b26663bd90d9b67e2ca6c4a239732} 
+int16\+\_\+t aplicar\+\_\+zona\+\_\+morta (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{leitura}{}\end{DoxyParamCaption})}
+
+
+
+Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em leitura} & Valor bruto de 8 bits lido do eixo do joystick (0 a 255). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Retorna o valor processado e dimensionado (-\/255 a 255). 
+\end{DoxyReturn}
+\Hypertarget{_carrinho_eggman_8c_a3b68280feffe735f28c78084dea8aaaa}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!definir\_motor\_direito@{definir\_motor\_direito}}
+\index{definir\_motor\_direito@{definir\_motor\_direito}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{definir\_motor\_direito()}{definir\_motor\_direito()}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a3b68280feffe735f28c78084dea8aaaa} 
+void definir\+\_\+motor\+\_\+direito (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{velocidade}{}\end{DoxyParamCaption})}
+
+
+
+Define a velocidade, sentido de rotação e acionamento do motor direito. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em velocidade} & Valor numérico da velocidade desejada (-\/255 a 255). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_carrinho_eggman_8c_af53a4fdd20b68369781cda5d8a136ac9}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!definir\_motor\_esquerdo@{definir\_motor\_esquerdo}}
+\index{definir\_motor\_esquerdo@{definir\_motor\_esquerdo}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{definir\_motor\_esquerdo()}{definir\_motor\_esquerdo()}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_af53a4fdd20b68369781cda5d8a136ac9} 
+void definir\+\_\+motor\+\_\+esquerdo (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{velocidade}{}\end{DoxyParamCaption})}
+
+
+
+Define a velocidade, sentido de rotação e acionamento do motor esquerdo. 
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em velocidade} & Valor numérico da velocidade desejada (-\/255 a 255). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_carrinho_eggman_8c_a7798fe91686e62d509956dddbbbc33e6}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!ler\_sensor\_ldr@{ler\_sensor\_ldr}}
+\index{ler\_sensor\_ldr@{ler\_sensor\_ldr}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{ler\_sensor\_ldr()}{ler\_sensor\_ldr()}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a7798fe91686e62d509956dddbbbc33e6} 
+uint16\+\_\+t ler\+\_\+sensor\+\_\+ldr (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Realiza a leitura analógica do sensor LDR conectado ao ADC. 
+
+\begin{DoxyReturn}{Retorna}
+Retorna o valor digital convertido de 10 bits (0 a 1023). 
+\end{DoxyReturn}
+
+
+\label{_carrinho_eggman_8c_doc-var-members}
+\Hypertarget{_carrinho_eggman_8c_doc-var-members}
+\doxysubsection{Documentação das variáveis}
+\Hypertarget{_carrinho_eggman_8c_a9944460148745299791e694393886768}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!contador\_1000ms@{contador\_1000ms}}
+\index{contador\_1000ms@{contador\_1000ms}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{contador\_1000ms}{contador\_1000ms}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a9944460148745299791e694393886768} 
+volatile uint8\+\_\+t contador\+\_\+1000ms = 0}
+
+
+
+Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. 
+
+Contador auxiliar para gerar a base de tempo de 1000ms (1 segundo) no Timer2.
+
+Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. \Hypertarget{_carrinho_eggman_8c_a74389b6a081b89e312673b6441cd7aea}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!contador\_ocorrencias@{contador\_ocorrencias}}
+\index{contador\_ocorrencias@{contador\_ocorrencias}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{contador\_ocorrencias}{contador\_ocorrencias}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a74389b6a081b89e312673b6441cd7aea} 
+volatile uint8\+\_\+t contador\+\_\+ocorrencias = 0}
+
+
+
+Contador de ocorrências/\+vidas perdidas. 
+
+Contador de ocorrências/\+vidas perdidas (controla os LEDs em PC1, PC2 e PC3).
+
+Contador de ocorrências/\+vidas perdidas. \Hypertarget{_carrinho_eggman_8c_a9b0aae9d230ed227a1b1114eea1e7586}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!giro\_180\_ativo@{giro\_180\_ativo}}
+\index{giro\_180\_ativo@{giro\_180\_ativo}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{giro\_180\_ativo}{giro\_180\_ativo}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a9b0aae9d230ed227a1b1114eea1e7586} 
+volatile uint8\+\_\+t giro\+\_\+180\+\_\+ativo = 0}
+
+
+
+Flag de controle para ativar a manobra de giro de 180° padrão. 
+
+Flag de controle para ativar a manobra de giro de 180° padrão (com perda de vida).
+
+Flag de controle para ativar a manobra de giro de 180° padrão. \Hypertarget{_carrinho_eggman_8c_a1980731b760c23cb3119aae6eef9e000}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!giro\_180\_isolado\_ativo@{giro\_180\_isolado\_ativo}}
+\index{giro\_180\_isolado\_ativo@{giro\_180\_isolado\_ativo}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{giro\_180\_isolado\_ativo}{giro\_180\_isolado\_ativo}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a1980731b760c23cb3119aae6eef9e000} 
+volatile uint8\+\_\+t giro\+\_\+180\+\_\+isolado\+\_\+ativo = 0}
+
+
+
+Flag de controle para ativar o giro de 180° isolado. 
+
+Flag de controle para ativar o giro de 180° isolado (via botão, sem gastar vidas).
+
+Flag de controle para ativar o giro de 180° isolado. \Hypertarget{_carrinho_eggman_8c_aecaefe4fbc3a7c60990cecc3fc095b29}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!limiar\_ldr@{limiar\_ldr}}
+\index{limiar\_ldr@{limiar\_ldr}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{limiar\_ldr}{limiar\_ldr}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_aecaefe4fbc3a7c60990cecc3fc095b29} 
+uint16\+\_\+t limiar\+\_\+ldr = 0}
+
+
+
+Limiar de luminosidade do LDR calibrado no início da execução. 
+
+Limiar de luminosidade do sensor LDR calibrado no início da execução.
+
+Limiar de luminosidade do LDR calibrado no início da execução. \Hypertarget{_carrinho_eggman_8c_a581df9ffebd9cfbc93b0b55fad5f1577}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!sistema\_travado@{sistema\_travado}}
+\index{sistema\_travado@{sistema\_travado}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{sistema\_travado}{sistema\_travado}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a581df9ffebd9cfbc93b0b55fad5f1577} 
+volatile uint8\+\_\+t sistema\+\_\+travado = 0}
+
+
+
+Flag indicando que o sistema foi totalmente travado. 
+
+Flag indicando que o sistema foi totalmente travado após esgotar as ocorrências.
+
+Flag indicando que o sistema foi totalmente travado. \Hypertarget{_carrinho_eggman_8c_a0af4df3f8c5a25bb1c00eacc1538a7d3}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!valor\_sw@{valor\_sw}}
+\index{valor\_sw@{valor\_sw}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{valor\_sw}{valor\_sw}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a0af4df3f8c5a25bb1c00eacc1538a7d3} 
+uint8\+\_\+t valor\+\_\+sw = 0}
+
+
+
+Valor do botão do joystick. 
+
+Valor do botão (Switch) do joystick.
+
+Valor do botão do joystick. \Hypertarget{_carrinho_eggman_8c_a41af9409e9944bdfe2101504a055e99d}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!valor\_x@{valor\_x}}
+\index{valor\_x@{valor\_x}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{valor\_x}{valor\_x}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a41af9409e9944bdfe2101504a055e99d} 
+uint8\+\_\+t valor\+\_\+x = 128}
+
+
+
+Valor do eixo X lido do joystick. 
+
+Valor do eixo X lido do joystick (padrão centralizado em 128).
+
+Valor do eixo X lido do joystick. \Hypertarget{_carrinho_eggman_8c_a632aafa8622c5279141033eeac085900}\index{CarrinhoEggman.c@{CarrinhoEggman.c}!valor\_y@{valor\_y}}
+\index{valor\_y@{valor\_y}!CarrinhoEggman.c@{CarrinhoEggman.c}}
+\doxysubsubsection{\texorpdfstring{valor\_y}{valor\_y}}
+{\footnotesize\ttfamily \label{_carrinho_eggman_8c_a632aafa8622c5279141033eeac085900} 
+uint8\+\_\+t valor\+\_\+y = 128}
+
+
+
+Valor do eixo Y lido do joystick. 
+
+Valor do eixo Y lido do joystick (padrão centralizado em 128).
+
+Valor do eixo Y lido do joystick. 

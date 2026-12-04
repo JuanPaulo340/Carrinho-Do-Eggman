@@ -1,0 +1,870 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="pt">
+  <compounddef id="_carrinho_eggman_8c" kind="file" language="C++">
+    <compoundname>CarrinhoEggman.c</compoundname>
+    <includes refid="_carrinho_eggman_8h" local="yes">CarrinhoEggman.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>CarrinhoEggman.c</label>
+        <link refid="_carrinho_eggman_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>CarrinhoEggman.h</label>
+        <link refid="_carrinho_eggman_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>avr/interrupt.h</label>
+      </node>
+      <node id="3">
+        <label>avr/io.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t buffer_frame[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>buffer_frame</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+<para>Buffer que armazena os bytes do frame recebido via UART. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="11" column="19" bodyfile="CarrinhoEggman.c" bodystart="11" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t indice_frame</definition>
+        <argsstring></argsstring>
+        <name>indice_frame</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Índice atual de controle para preenchimento do frame UART. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="13" column="19" bodyfile="CarrinhoEggman.c" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t frame_pronto</definition>
+        <argsstring></argsstring>
+        <name>frame_pronto</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Flag indicando que um frame completo e válido foi recebido. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="15" column="19" bodyfile="CarrinhoEggman.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t giro_180_ativo</definition>
+        <argsstring></argsstring>
+        <name>giro_180_ativo</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Flag de controle para ativar a manobra de giro de 180° padrão. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Flag de controle para ativar a manobra de giro de 180° padrão (com perda de vida).</para>
+<para>Flag de controle para ativar a manobra de giro de 180° padrão. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="18" column="19" bodyfile="CarrinhoEggman.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t giro_180_isolado_ativo</definition>
+        <argsstring></argsstring>
+        <name>giro_180_isolado_ativo</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Flag de controle para ativar o giro de 180° isolado. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Flag de controle para ativar o giro de 180° isolado (via botão, sem gastar vidas).</para>
+<para>Flag de controle para ativar o giro de 180° isolado. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="20" column="19" bodyfile="CarrinhoEggman.c" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" prot="public" static="no" mutable="no">
+        <type>volatile uint16_t</type>
+        <definition>volatile uint16_t contador_giro180</definition>
+        <argsstring></argsstring>
+        <name>contador_giro180</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Contador de ticks para temporizar a duração do giro de 180°. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="22" column="19" bodyfile="CarrinhoEggman.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t contador_ocorrencias</definition>
+        <argsstring></argsstring>
+        <name>contador_ocorrencias</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Contador de ocorrências/vidas perdidas. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Contador de ocorrências/vidas perdidas (controla os LEDs em PC1, PC2 e PC3).</para>
+<para>Contador de ocorrências/vidas perdidas. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="24" column="19" bodyfile="CarrinhoEggman.c" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t sistema_travado</definition>
+        <argsstring></argsstring>
+        <name>sistema_travado</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Flag indicando que o sistema foi totalmente travado. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Flag indicando que o sistema foi totalmente travado após esgotar as ocorrências.</para>
+<para>Flag indicando que o sistema foi totalmente travado. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="26" column="19" bodyfile="CarrinhoEggman.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29" prot="public" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t limiar_ldr</definition>
+        <argsstring></argsstring>
+        <name>limiar_ldr</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Limiar de luminosidade do LDR calibrado no início da execução. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Limiar de luminosidade do sensor LDR calibrado no início da execução.</para>
+<para>Limiar de luminosidade do LDR calibrado no início da execução. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="29" column="10" bodyfile="CarrinhoEggman.c" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a9944460148745299791e694393886768" prot="public" static="no" mutable="no">
+        <type>volatile uint8_t</type>
+        <definition>volatile uint8_t contador_1000ms</definition>
+        <argsstring></argsstring>
+        <name>contador_1000ms</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Contador auxiliar para gerar a base de tempo de 1000ms (1 segundo) no Timer2.</para>
+<para>Contador auxiliar para gerar a base de tempo de 1000ms no Timer2. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="31" column="18" bodyfile="CarrinhoEggman.c" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t valor_x</definition>
+        <argsstring></argsstring>
+        <name>valor_x</name>
+        <initializer>= 128</initializer>
+        <briefdescription>
+<para>Valor do eixo X lido do joystick. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Valor do eixo X lido do joystick (padrão centralizado em 128).</para>
+<para>Valor do eixo X lido do joystick. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="34" column="9" bodyfile="CarrinhoEggman.c" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t valor_y</definition>
+        <argsstring></argsstring>
+        <name>valor_y</name>
+        <initializer>= 128</initializer>
+        <briefdescription>
+<para>Valor do eixo Y lido do joystick. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Valor do eixo Y lido do joystick (padrão centralizado em 128).</para>
+<para>Valor do eixo Y lido do joystick. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="36" column="9" bodyfile="CarrinhoEggman.c" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t valor_sw</definition>
+        <argsstring></argsstring>
+        <name>valor_sw</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Valor do botão do joystick. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Valor do botão (Switch) do joystick.</para>
+<para>Valor do botão do joystick. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="38" column="9" bodyfile="CarrinhoEggman.c" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_carrinho_eggman_8c_1ab4af9de8b3581e2bc6a1b780f3760f27" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void inicializar_usart</definition>
+        <argsstring>(void)</argsstring>
+        <name>inicializar_usart</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Inicializa o módulo USART para comunicação serial assíncrona. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="43" column="6" bodyfile="CarrinhoEggman.c" bodystart="43" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1ad17bae8c182f8928050f7b28d3d0215e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void inicializar_pwm</definition>
+        <argsstring>(void)</argsstring>
+        <name>inicializar_pwm</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Inicializa os pinos e os Timers (Timer0 e Timer1) para controle PWM dos motores. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="53" column="6" bodyfile="CarrinhoEggman.c" bodystart="53" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a9460ca225e01ed89645c7ac4bfd1e5d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void inicializar_timer2</definition>
+        <argsstring>(void)</argsstring>
+        <name>inicializar_timer2</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Inicializa o Timer2 para gerar interrupções periódicas de base de tempo. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="66" column="6" bodyfile="CarrinhoEggman.c" bodystart="66" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a3e6e9da1adf5538b1c74746727bc4c08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void inicializar_adc_ldr</definition>
+        <argsstring>(void)</argsstring>
+        <name>inicializar_adc_ldr</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Configura os pinos e registradores do conversor Analógico-Digital (ADC) para o sensor LDR. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="77" column="6" bodyfile="CarrinhoEggman.c" bodystart="77" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t ler_sensor_ldr</definition>
+        <argsstring>(void)</argsstring>
+        <name>ler_sensor_ldr</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Realiza a leitura analógica do sensor LDR conectado ao ADC. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Retorna o valor digital convertido de 10 bits (0 a 1023). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="88" column="10" bodyfile="CarrinhoEggman.c" bodystart="88" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int16_t</type>
+        <definition>int16_t aplicar_zona_morta</definition>
+        <argsstring>(uint8_t leitura)</argsstring>
+        <name>aplicar_zona_morta</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>leitura</declname>
+        </param>
+        <briefdescription>
+<para>Aplica uma zona morta e remapeia a leitura do joystick para a faixa de PWM. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>leitura</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valor bruto de 8 bits lido do eixo do joystick (0 a 255). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Retorna o valor processado e dimensionado (-255 a 255). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="99" column="9" bodyfile="CarrinhoEggman.c" bodystart="99" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void definir_motor_esquerdo</definition>
+        <argsstring>(int16_t velocidade)</argsstring>
+        <name>definir_motor_esquerdo</name>
+        <param>
+          <type>int16_t</type>
+          <declname>velocidade</declname>
+        </param>
+        <briefdescription>
+<para>Define a velocidade, sentido de rotação e acionamento do motor esquerdo. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>velocidade</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valor numérico da velocidade desejada (-255 a 255). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="118" column="6" bodyfile="CarrinhoEggman.c" bodystart="118" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void definir_motor_direito</definition>
+        <argsstring>(int16_t velocidade)</argsstring>
+        <name>definir_motor_direito</name>
+        <param>
+          <type>int16_t</type>
+          <declname>velocidade</declname>
+        </param>
+        <briefdescription>
+<para>Define a velocidade, sentido de rotação e acionamento do motor direito. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>velocidade</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valor numérico da velocidade desejada (-255 a 255). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="140" column="6" bodyfile="CarrinhoEggman.c" bodystart="140" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1aedcd49ece751116c90d16f56466c6a89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void reiniciar_sistema</definition>
+        <argsstring>(void)</argsstring>
+        <name>reiniciar_sistema</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Reseta todas as variáveis de estado, contadores, vidas e destrava o sistema. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="161" column="6" bodyfile="CarrinhoEggman.c" bodystart="161" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a10cc961e82555cb37834833595c67322" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void acionar_condicao_especial</definition>
+        <argsstring>(void)</argsstring>
+        <name>acionar_condicao_especial</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Executa a rotina correspondente ao acionamento de uma condição especial (detecção pelo LDR). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="183" column="6" bodyfile="CarrinhoEggman.c" bodystart="183" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a21adac9eb02b63f1486477679f53dfc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void acionar_giro_180_isolado</definition>
+        <argsstring>(void)</argsstring>
+        <name>acionar_giro_180_isolado</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Aciona o giro de 180° de forma isolada (solicitado via botão, sem gastar vidas). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="215" column="6" bodyfile="CarrinhoEggman.c" bodystart="215" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a7dfd9b79bc5a37d7df40207afbc5431f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void setup</definition>
+        <argsstring>(void)</argsstring>
+        <name>setup</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Configura pinos, ADC, PWM, USART, Timer2 e realiza a calibração inicial do LDR. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="231" column="6" bodyfile="CarrinhoEggman.c" bodystart="231" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a336acf1e16d58132886978de0333ce0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void spindash</definition>
+        <argsstring>(void)</argsstring>
+        <name>spindash</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Executa o loop principal de processamento de dados do joystick e controle do carrinho. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="257" column="6" bodyfile="CarrinhoEggman.c" bodystart="257" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a09ce999e15ad60b8a3f07d08af1946f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ISR</definition>
+        <argsstring>(USART_RX_vect)</argsstring>
+        <name>ISR</name>
+        <param>
+          <type>USART_RX_vect</type>
+        </param>
+        <briefdescription>
+<para>Vetor de interrupção para recepção de dados via UART (RX). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="295" column="1" bodyfile="CarrinhoEggman.c" bodystart="295" bodyend="311"/>
+      </memberdef>
+      <memberdef kind="function" id="_carrinho_eggman_8c_1a5686c229bdef50123688ab6cb1404230" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ISR</definition>
+        <argsstring>(TIMER2_COMPA_vect)</argsstring>
+        <name>ISR</name>
+        <param>
+          <type>TIMER2_COMPA_vect</type>
+        </param>
+        <briefdescription>
+<para>Vetor de interrupção de comparação do Timer2 para temporizações e leitura do LDR. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CarrinhoEggman.c" line="316" column="1" bodyfile="CarrinhoEggman.c" bodystart="316" bodyend="386"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Implementação das funções, interrupções e rotinas da biblioteca CarrinhoEggman. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="author"><para>Juan Paulo </para>
+</simplesect>
+<simplesect kind="date"><para>2026 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_carrinho_eggman_8h" kindref="compound">CarrinhoEggman.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[<ref refid="_carrinho_eggman_8h_1a9878e1028ddb8bdb27803cbe98844e34" kindref="member">TAMANHO_FRAME</ref>]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;<sp/><sp/></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref><sp/><sp/><sp/><sp/>=<sp/>0;<sp/><sp/></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><sp/><ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;<sp/><sp/></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">uint16_t<sp/><ref refid="_carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29" kindref="member">limiar_ldr</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal">uint8_t<sp/><ref refid="_carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d" kindref="member">valor_x</ref><sp/><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">uint8_t<sp/><ref refid="_carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900" kindref="member">valor_y</ref><sp/><sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">uint8_t<sp/><ref refid="_carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3" kindref="member">valor_sw</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1ab4af9de8b3581e2bc6a1b780f3760f27" kindref="member">inicializar_usart</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>UBRR0H<sp/>=<sp/>(uint8_t)(<ref refid="_carrinho_eggman_8h_1adf9a3c086ebe63132aedacf5d2912a4b" kindref="member">UBRR_VAL</ref><sp/>&gt;&gt;<sp/>8);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>UBRR0L<sp/>=<sp/>(uint8_t)(<ref refid="_carrinho_eggman_8h_1adf9a3c086ebe63132aedacf5d2912a4b" kindref="member">UBRR_VAL</ref>);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>UCSR0B<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0);<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>UCSR0C<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>UCSZ01)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>UCSZ00);<sp/><sp/></highlight></codeline>
+<codeline lineno="48"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1ad17bae8c182f8928050f7b28d3d0215e" kindref="member">inicializar_pwm</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR0A<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>COM0B1)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>WGM01)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>WGM00);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR0B<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>CS01)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>CS00);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>OCR0B<sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR1A<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>COM1B1)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>WGM10);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR1B<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>WGM12)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>CS11)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>CS10);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>OCR1B<sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a9460ca225e01ed89645c7ac4bfd1e5d6" kindref="member">inicializar_timer2</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR2A<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>WGM21);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>TCCR2B<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>CS22)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>CS21)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>CS20);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>OCR2A<sp/><sp/>=<sp/>249;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>TCNT2<sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>TIMSK2<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>OCIE2A);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a3e6e9da1adf5538b1c74746727bc4c08" kindref="member">inicializar_adc_ldr</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>DDRC<sp/><sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>DDC4);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTC<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PC4);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>ADMUX<sp/><sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>REFS0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>MUX2);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>ADCSRA<sp/>=<sp/>(1<sp/>&lt;&lt;<sp/>ADEN)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>ADPS2)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>ADPS1)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>ADPS0);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal">uint16_t<sp/><ref refid="_carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6" kindref="member">ler_sensor_ldr</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>ADCSRA<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>ADSC);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ADCSRA<sp/>&amp;<sp/>(1<sp/>&lt;&lt;<sp/>ADSC));<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ADC;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal">int16_t<sp/><ref refid="_carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732" kindref="member">aplicar_zona_morta</ref>(uint8_t<sp/>leitura)<sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>int16_t<sp/>delta<sp/>=<sp/>(int16_t)leitura<sp/>-<sp/>128;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>int16_t<sp/>delta_abs<sp/>=<sp/>(delta<sp/>&lt;<sp/>0)<sp/>?<sp/>-delta<sp/>:<sp/>delta;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(delta_abs<sp/>&lt;=<sp/><ref refid="_carrinho_eggman_8h_1aba36d6afe0d7173aa23263a04a56cb07" kindref="member">ZONA_MORTA_JOYSTICK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(delta<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((delta<sp/>-<sp/><ref refid="_carrinho_eggman_8h_1aba36d6afe0d7173aa23263a04a56cb07" kindref="member">ZONA_MORTA_JOYSTICK</ref>)<sp/>*<sp/>255)<sp/>/<sp/>(127<sp/>-<sp/><ref refid="_carrinho_eggman_8h_1aba36d6afe0d7173aa23263a04a56cb07" kindref="member">ZONA_MORTA_JOYSTICK</ref>);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((delta<sp/>+<sp/><ref refid="_carrinho_eggman_8h_1aba36d6afe0d7173aa23263a04a56cb07" kindref="member">ZONA_MORTA_JOYSTICK</ref>)<sp/>*<sp/>255)<sp/>/<sp/>(128<sp/>-<sp/><ref refid="_carrinho_eggman_8h_1aba36d6afe0d7173aa23263a04a56cb07" kindref="member">ZONA_MORTA_JOYSTICK</ref>);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(int16_t<sp/>velocidade)<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/><ref refid="_carrinho_eggman_8h_1a7722d4f6a37e9110ee9b069289be842d" kindref="member">PWM_MINIMO_INERCIA</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/>255)<sp/>velocidade<sp/>=<sp/>255;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTD<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PD7);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTD<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PD1);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR0B<sp/>=<sp/>(uint8_t)velocidade;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&lt;<sp/>-<ref refid="_carrinho_eggman_8h_1a7722d4f6a37e9110ee9b069289be842d" kindref="member">PWM_MINIMO_INERCIA</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>velocidade<sp/>=<sp/>-velocidade;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/>255)<sp/>velocidade<sp/>=<sp/>255;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTD<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PD7);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTD<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PD1);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR0B<sp/>=<sp/>(uint8_t)velocidade;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTD<sp/>&amp;=<sp/>~((1<sp/>&lt;&lt;<sp/>PD7)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PD1));</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR0B<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(int16_t<sp/>velocidade)<sp/>{</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/><ref refid="_carrinho_eggman_8h_1a7722d4f6a37e9110ee9b069289be842d" kindref="member">PWM_MINIMO_INERCIA</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/>255)<sp/>velocidade<sp/>=<sp/>255;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PB3);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB4);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR1B<sp/>=<sp/>(uint8_t)velocidade;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&lt;<sp/>-<ref refid="_carrinho_eggman_8h_1a7722d4f6a37e9110ee9b069289be842d" kindref="member">PWM_MINIMO_INERCIA</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>velocidade<sp/>=<sp/>-velocidade;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(velocidade<sp/>&gt;<sp/>255)<sp/>velocidade<sp/>=<sp/>255;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB3);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PB4);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR1B<sp/>=<sp/>(uint8_t)velocidade;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~((1<sp/>&lt;&lt;<sp/>PB3)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PB4));</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>OCR1B<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1aedcd49ece751116c90d16f56466c6a89" kindref="member">reiniciar_sistema</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(0);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(0);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTC<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PC3)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PC2)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PC1);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>lixeira<sp/>=<sp/>UDR0;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>(void)lixeira;</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>UCSR0B<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0);</highlight></codeline>
+<codeline lineno="178"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a10cc961e82555cb37834833595c67322" kindref="member">acionar_condicao_especial</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref>++;</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>UCSR0B<sp/>&amp;=<sp/>~((1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0));</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref><sp/>==<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTC<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PC1);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(255);<sp/></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(-255);</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref><sp/>==<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTC<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PC2);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(255);</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(-255);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a74389b6a081b89e312673b6441cd7aea" kindref="member">contador_ocorrencias</ref><sp/>&gt;=<sp/>3)<sp/>{</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTC<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PC3);</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(0);</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(0);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="210"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a21adac9eb02b63f1486477679f53dfc1" kindref="member">acionar_giro_180_isolado</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>UCSR0B<sp/>&amp;=<sp/>~((1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0));</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(255);<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(-255);</highlight></codeline>
+<codeline lineno="226"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a7dfd9b79bc5a37d7df40207afbc5431f" kindref="member">setup</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/>DDRD<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>DDD7)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDD5)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDD1);</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/>DDRB<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>DDB4)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDB3)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDB2)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDB1);</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/>DDRC<sp/><sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>DDC3)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDC2)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>DDC1);</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTC<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PC3)<sp/><sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PC2)<sp/><sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>PC1);</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/>DDRC<sp/><sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>DDC5);</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>PORTC<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>PC5);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3e6e9da1adf5538b1c74746727bc4c08" kindref="member">inicializar_adc_ldr</ref>();</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>soma_leituras<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>20;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>soma_leituras<sp/>+=<sp/><ref refid="_carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6" kindref="member">ler_sensor_ldr</ref>();</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29" kindref="member">limiar_ldr</ref><sp/>=<sp/>(uint16_t)(soma_leituras<sp/>/<sp/>20)<sp/>+<sp/>150;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1ab4af9de8b3581e2bc6a1b780f3760f27" kindref="member">inicializar_usart</ref>();</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1ad17bae8c182f8928050f7b28d3d0215e" kindref="member">inicializar_pwm</ref>();</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9460ca225e01ed89645c7ac4bfd1e5d6" kindref="member">inicializar_timer2</ref>();</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/>sei();</highlight></codeline>
+<codeline lineno="252"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_carrinho_eggman_8c_1a336acf1e16d58132886978de0333ce0b" kindref="member">spindash</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(;;){</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>&amp;&amp;<sp/>!<ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/>&amp;&amp;<sp/>!<ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/>&amp;&amp;<sp/>!<ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cli();</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d" kindref="member">valor_x</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(uint8_t)<ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[1];</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900" kindref="member">valor_y</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(uint8_t)<ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[2];</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3" kindref="member">valor_sw</ref><sp/><sp/><sp/><sp/><sp/>=<sp/>(uint8_t)<ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[3];<sp/></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sei();</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a0af4df3f8c5a25bb1c00eacc1538a7d3" kindref="member">valor_sw</ref><sp/>==<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a21adac9eb02b63f1486477679f53dfc1" kindref="member">acionar_giro_180_isolado</ref>();</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int16_t<sp/>aceleracao<sp/>=<sp/><ref refid="_carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732" kindref="member">aplicar_zona_morta</ref>(<ref refid="_carrinho_eggman_8c_1a632aafa8622c5279141033eeac085900" kindref="member">valor_y</ref>);</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int16_t<sp/>direcao_cru<sp/>=<sp/><ref refid="_carrinho_eggman_8c_1a4d0b26663bd90d9b67e2ca6c4a239732" kindref="member">aplicar_zona_morta</ref>(<ref refid="_carrinho_eggman_8c_1a41af9409e9944bdfe2101504a055e99d" kindref="member">valor_x</ref>);</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"></highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int16_t<sp/>direcao<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(direcao_cru<sp/>&gt;<sp/>30)<sp/>{</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>direcao<sp/>=<sp/>direcao_cru<sp/>-<sp/>30;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(direcao_cru<sp/>&lt;<sp/>-30)<sp/>{</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>direcao<sp/>=<sp/>direcao_cru<sp/>+<sp/>30;</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>direcao<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"></highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int16_t<sp/>vel_esq<sp/>=<sp/>aceleracao<sp/>+<sp/>direcao;</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int16_t<sp/>vel_dir<sp/>=<sp/>aceleracao<sp/>-<sp/>direcao;</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"></highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(vel_esq);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(vel_dir);</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="290"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><ref refid="_carrinho_eggman_8c_1a09ce999e15ad60b8a3f07d08af1946f9" kindref="member">ISR</ref>(USART_RX_vect)<sp/>{</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>caractere<sp/>=<sp/>UDR0;</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/>||<sp/><ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/>||<sp/><ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(caractere<sp/>==<sp/><ref refid="_carrinho_eggman_8h_1a87208f1e89ff309e0197832b86195d3d" kindref="member">CABECALHO_FRAME</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[0]<sp/>=<sp/>caractere;</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a84f96793272c921ab125578e6ef8168a" kindref="member">buffer_frame</ref>[<ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref>++]<sp/>=<sp/>caractere;</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>&gt;=<sp/><ref refid="_carrinho_eggman_8h_1a9878e1028ddb8bdb27803cbe98844e34" kindref="member">TAMANHO_FRAME</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1adc3cae748283fd85a8d49c0edf7adba2" kindref="member">frame_pronto</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="311"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><ref refid="_carrinho_eggman_8c_1a09ce999e15ad60b8a3f07d08af1946f9" kindref="member">ISR</ref>(TIMER2_COMPA_vect)<sp/>{</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint8_t<sp/>botao_reset_pressionado<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!(PINC<sp/>&amp;<sp/>(1<sp/>&lt;&lt;<sp/>PC5)))<sp/>{</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!botao_reset_pressionado)<sp/>{</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>botao_reset_pressionado<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1aedcd49ece751116c90d16f56466c6a89" kindref="member">reiniciar_sistema</ref>();</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>botao_reset_pressionado<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"></highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a581df9ffebd9cfbc93b0b55fad5f1577" kindref="member">sistema_travado</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"></highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref>++;</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"></highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>&gt;=<sp/>34)<sp/>{<sp/><sp/></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(0);</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(0);</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>&gt;=<sp/>346)<sp/>{</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9b0aae9d230ed227a1b1114eea1e7586" kindref="member">giro_180_ativo</ref><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>lixeira<sp/>=<sp/>UDR0;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(void)lixeira;</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>UCSR0B<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0);</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>&amp;=<sp/>~(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref>++;</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"></highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>&gt;=<sp/>34)<sp/>{<sp/><sp/></highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a3b68280feffe735f28c78084dea8aaaa" kindref="member">definir_motor_direito</ref>(0);</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1af53a4fdd20b68369781cda5d8a136ac9" kindref="member">definir_motor_esquerdo</ref>(0);</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/>&gt;=<sp/>40)<sp/>{<sp/><sp/></highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a8fbeb8b67d6045437e3887189d7da0b4" kindref="member">contador_giro180</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a1980731b760c23cb3119aae6eef9e000" kindref="member">giro_180_isolado_ativo</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>lixeira<sp/>=<sp/>UDR0;</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(void)lixeira;</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>UCSR0B<sp/>|=<sp/>(1<sp/>&lt;&lt;<sp/>RXEN0)<sp/>|<sp/>(1<sp/>&lt;&lt;<sp/>RXCIE0);<sp/></highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/>leitura_atual_ldr<sp/>=<sp/><ref refid="_carrinho_eggman_8c_1a7798fe91686e62d509956dddbbbc33e6" kindref="member">ler_sensor_ldr</ref>();</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(leitura_atual_ldr<sp/>&gt;<sp/><ref refid="_carrinho_eggman_8c_1aecaefe4fbc3a7c60990cecc3fc095b29" kindref="member">limiar_ldr</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a10cc961e82555cb37834833595c67322" kindref="member">acionar_condicao_especial</ref>();</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"></highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint8_t<sp/>ultimo_indice<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>&gt;<sp/>0<sp/>&amp;&amp;<sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>==<sp/>ultimo_indice)<sp/>{</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ultimo_indice<sp/>=<sp/><ref refid="_carrinho_eggman_8c_1a36e9e2acb374fce35b8cf0a76ddc1cfb" kindref="member">indice_frame</ref>;</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"></highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref>++;</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/>&gt;=<sp/>62)<sp/>{<sp/><sp/></highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_carrinho_eggman_8c_1a9944460148745299791e694393886768" kindref="member">contador_1000ms</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PORTB<sp/>^=<sp/>(1<sp/>&lt;&lt;<sp/>PB1);</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="386"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="CarrinhoEggman.c"/>
+  </compounddef>
+</doxygen>
