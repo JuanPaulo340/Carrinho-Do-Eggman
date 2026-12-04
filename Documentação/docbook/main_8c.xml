@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_main_8c" xml:lang="pt">
+<title>Referência ao ficheiro main.c</title>
+<indexterm><primary>main.c</primary></indexterm>
+<para>
+
+<para>Arquivo principal do carrinho controlado por joystick e sensor LDR. </para>
+ 
+</para>
+<programlisting linenumbering="unnumbered">#include &quot;CarrinhoEggman.h&quot;<?linebreak?></programlisting>Diagrama de dependências de inclusão para main.c:<para>
+    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="main_8c__incl.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Funções    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_main_8c_1a840291bc02cba5474a4cb46a9b9566fe"/>int <emphasis role="strong">main</emphasis> (void)</para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Descrição detalhada</title>
+
+<para>Arquivo principal do carrinho controlado por joystick e sensor LDR. </para>
+</section>
+</section>
