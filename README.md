@@ -1,4 +1,4 @@
-# CarrinhoDo Eggman - Gigantes de MDF
+# Carrinho Do Eggman - Gigantes de MDF
 [Documentação - Doxygen](https://juanpaulo340.github.io/Carrinho-Do-Eggman/files.html)
 
 Projeto de carrinho gladiador baseado no "Egg Drillster" (Sonic the Hedgehog), desenvolvido para a avaliação P2 na disciplina de Programação de Hardware (6º semestre do curso de Engenharia de Computação - UNISANTA) ministrada pelo Prof. Sérgio Schina de Andrade. A proposta do trabalho é construir um robô controlado remotamente, equipado com um laser vermelho para atingir os adversários, um sensor LDR com difusor de 20mm para detectar acertos e 3 LEDs para contar as vidas.
