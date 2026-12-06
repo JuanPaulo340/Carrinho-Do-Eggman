@@ -39,3 +39,8 @@ Os esquemáticos e o roteamento das placas foram feitos no KiCad. Os dois circui
 - `Documentação/`: documentação feita com o Doxygen.
 - `Materiais/`: projeto do Kicad dos circuitos e desenho dos encapsulamentos de MDF.
 - `assets/`: fotos do projeto.
+
+## Integrantes:
+- Juan Paulo Pereira Ornelo - RA: 240288
+- Lucas de Farias de Carvalho - RA: 228390
+- Pedro Henrique Araujo de Sousa - RA: 240310
