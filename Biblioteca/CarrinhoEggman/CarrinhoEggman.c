@@ -243,7 +243,7 @@ void setup(void) {
     for (int i = 0; i < 20; i++) {
         soma_leituras += ler_sensor_ldr();
     }
-    limiar_ldr = (uint16_t)(soma_leituras / 20) + 150;
+    limiar_ldr = (uint16_t)(soma_leituras / 20) + 250;
 
     inicializar_usart();
     inicializar_pwm();
