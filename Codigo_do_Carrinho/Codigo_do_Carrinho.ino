@@ -1,7 +1,7 @@
 /**
  * @file Codigo_do_Carrinho.ino
  * @brief Código de controle de motores, joystick, LDR e comunicação UART para AVR.
- * @author Juan Paulo, Lucas de Farias e Pedro Henrique
+ * @author Juan Paulo (RA: 240288), Lucas de Farias (RA: 228390) e Pedro Henrique (RA: 240310)
  * @date 2026
  */
 
